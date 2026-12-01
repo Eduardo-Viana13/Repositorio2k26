@@ -1,0 +1,581 @@
+/* =========================================
+   VARIÁVEIS DE TEMA (PRETO, BRANCO E LARANJA)
+   ========================================= */
+:root {
+  --accent: #ff6b00;
+  --accent-hover: #ff852e;
+  --accent-glow: rgba(255, 107, 0, 0.28);
+  --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* DARK MODE (Padrão: Preto dominante + Branco + Laranja) */
+[data-theme="dark"] {
+  --bg-main: #08080a;
+  --bg-card-solid: #111115;
+  --text-primary: #ffffff;
+  --text-secondary: #a1a1aa;
+  --border-solid: rgba(255, 255, 255, 0.08);
+  
+  /* Propriedades do Liquid Glass no Dark Mode */
+  --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.02) 100%);
+  --glass-btn-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 100%);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-specular: inset 0 1px 1px rgba(255, 255, 255, 0.25), 0 8px 32px rgba(0, 0, 0, 0.45);
+  --track-bg: rgba(255, 255, 255, 0.08);
+}
+
+/* LIGHT MODE (Branco dominante + Preto + Laranja) */
+[data-theme="light"] {
+  --bg-main: #f5f5f7;
+  --bg-card-solid: #ffffff;
+  --text-primary: #09090b;
+  --text-secondary: #52525b;
+  --border-solid: rgba(0, 0, 0, 0.08);
+
+  /* Propriedades do Liquid Glass no Light Mode */
+  --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.48) 100%);
+  --glass-btn-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(240, 240, 245, 0.65) 100%);
+  --glass-border: rgba(0, 0, 0, 0.1);
+  --glass-specular: inset 0 1px 1px rgba(255, 255, 255, 0.95), 0 8px 28px rgba(0, 0, 0, 0.06);
+  --track-bg: rgba(0, 0, 0, 0.08);
+}
+
+/* =========================================
+   RESET & BASE
+   ========================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+  transition: background-color 0.35s ease, color 0.35s ease;
+  position: relative;
+}
+
+.accent {
+  color: var(--accent);
+}
+
+.container {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Orbes de luz ambiente para o vidro refratar */
+.ambient-glow {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(110px);
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.45;
+}
+
+.glow-1 {
+  width: 380px;
+  height: 380px;
+  background: var(--accent-glow);
+  top: -80px;
+  right: -60px;
+}
+
+.glow-2 {
+  width: 320px;
+  height: 320px;
+  background: rgba(255, 107, 0, 0.14);
+  bottom: 10%;
+  left: -100px;
+}
+
+/* =========================================
+   LIQUID GLASS CORE (SEÇÕES E BOTÕES)
+   ========================================= */
+.liquid-glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-specular);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Reflexo especular dinâmico via JS */
+.liquid-glass::before,
+.glass-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    350px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(255, 255, 255, 0.12),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.liquid-glass:hover::before,
+.glass-btn:hover::before {
+  opacity: 1;
+}
+
+/* Botões Liquid Glass */
+.glass-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: var(--glass-btn-bg);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-specular);
+  color: var(--text-primary);
+  font-weight: 500;
+  font-size: 0.95rem;
+  text-decoration: none;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition);
+}
+
+.glass-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+
+.glass-btn:active {
+  transform: scale(0.97);
+}
+
+/* Botão Principal com destaque Laranja */
+.primary-glass {
+  background: linear-gradient(135deg, rgba(255, 107, 0, 0.85), rgba(220, 85, 0, 0.75));
+  border-color: rgba(255, 160, 90, 0.45);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.primary-glass:hover {
+  background: linear-gradient(135deg, rgba(255, 120, 20, 0.95), rgba(235, 95, 0, 0.85));
+  box-shadow: 0 8px 25px var(--accent-glow), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+}
+
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  font-size: 1.2rem;
+}
+
+.small-btn {
+  padding: 9px 18px;
+  font-size: 0.88rem;
+}
+
+/* =========================================
+   NAVBAR
+   ========================================= */
+.navbar-wrapper {
+  position: sticky;
+  top: 18px;
+  z-index: 100;
+  padding: 0 24px;
+}
+
+.navbar {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-weight: 800;
+  font-size: 1.2rem;
+  color: var(--text-primary);
+  text-decoration: none;
+  letter-spacing: -0.03em;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 28px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+/* =========================================
+   HERO SECTION
+   ========================================= */
+.hero {
+  padding: 95px 0 80px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--accent);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.95); opacity: 1; }
+  50% { transform: scale(1.25); opacity: 0.6; }
+  100% { transform: scale(0.95); opacity: 1; }
+}
+
+.hero-title {
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  margin-bottom: 20px;
+}
+
+.hero-subtitle {
+  max-width: 600px;
+  color: var(--text-secondary);
+  font-size: 1.08rem;
+  margin-bottom: 34px;
+}
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+}
+
+/* =========================================
+   SEÇÕES EM LIQUID GLASS (SOBRE & CONTATO)
+   ========================================= */
+.section-block {
+  border-radius: 28px;
+  padding: 44px;
+  margin-bottom: 72px;
+}
+
+.section-header {
+  margin-bottom: 32px;
+}
+
+.section-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.section-header h2 {
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.section-desc {
+  color: var(--text-secondary);
+  margin-top: 6px;
+}
+
+/* Grid Sobre Mim */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.about-text p {
+  color: var(--text-secondary);
+  margin-bottom: 18px;
+  font-size: 0.98rem;
+}
+
+.personal-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-solid);
+}
+
+.personal-note i {
+  font-size: 1.4rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.personal-note p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+/* Barras de Habilidades */
+.skills-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.skill-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.skill-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+  font-size: 0.92rem;
+}
+
+.skill-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+.skill-name i {
+  font-size: 1.2rem;
+}
+
+.skill-percent {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.82rem;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.progress-track {
+  width: 100%;
+  height: 7px;
+  background: var(--track-bg);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), #ff9447);
+  border-radius: 999px;
+  transition: width 0.8s ease;
+}
+
+/* =========================================
+   PROJETOS (CARDS SÓLIDOS - SEM VIDRO EMPILHADO)
+   ========================================= */
+.projects-section {
+  margin-bottom: 80px;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 24px;
+}
+
+.project-card {
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-solid);
+  border-radius: 24px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: var(--transition);
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 107, 0, 0.45);
+}
+
+.project-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.project-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: rgba(255, 107, 0, 0.12);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+}
+
+.project-tags {
+  display: flex;
+  gap: 8px;
+}
+
+.tech-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--track-bg);
+  color: var(--text-primary);
+}
+
+.project-card h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.project-card p {
+  color: var(--text-secondary);
+  font-size: 0.94rem;
+  margin-bottom: 26px;
+}
+
+/* =========================================
+   CONTATO & FOOTER
+   ========================================= */
+.contact-section {
+  text-align: center;
+}
+
+.contact-content {
+  max-width: 580px;
+  margin: 0 auto;
+}
+
+.contact-content h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.contact-content p {
+  color: var(--text-secondary);
+  margin-bottom: 30px;
+}
+
+.contact-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.footer {
+  text-align: center;
+  padding: 28px 24px 44px;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+/* =========================================
+   RESPONSIVIDADE
+   ========================================= */
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+  }
+
+  .section-block {
+    padding: 28px 22px;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .hero {
+    padding: 70px 0 60px;
+  }
+}
+/* =========================================
+   AVISO DE E-MAIL COPIADO (TOAST)
+   ========================================= */
+.email-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 999;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: var(--bg-card-solid);
+  color: var(--text-primary);
+  border: 1px solid var(--accent);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  font-size: 0.88rem;
+  font-weight: 500;
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.email-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}

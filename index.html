@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eduardo Viana | Desenvolvedor</title>
+  
+  <!-- Fontes modernas (Inter e JetBrains Mono para detalhes técnicos) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <!-- Ícones Devicon (Linguagens) e Phosphor Icons (Interface) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Orbes sutis no fundo para dar profundidade ao efeito Liquid Glass sem poluir -->
+  <div class="ambient-glow glow-1" aria-hidden="true"></div>
+  <div class="ambient-glow glow-2" aria-hidden="true"></div>
+
+  <!-- Navegação Superior em Liquid Glass -->
+  <header class="navbar-wrapper">
+    <nav class="navbar liquid-glass">
+      <a href="#inicio" class="logo">
+        Eduardo<span class="accent">.dev</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <!-- Botão de alternância Dark / Light Mode -->
+        <button id="theme-toggle" class="glass-btn icon-btn" aria-label="Alternar tema" title="Alternar Dark / Light Mode">
+          <i class="ph ph-sun" id="theme-icon"></i>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    
+    <!-- HERO SECTION -->
+    <section id="inicio" class="hero">
+      <div class="status-badge liquid-glass">
+        <span class="pulse-dot"></span>
+        Disponível para projetos freelance
+      </div>
+
+      <h1 class="hero-title">
+        Transformando ideias em <br />
+        <span class="accent">código limpo</span> e funcional.
+      </h1>
+
+      <p class="hero-subtitle">
+        Olá, sou <strong>Eduardo Viana</strong>. Desenvolvedor focado em construir sistemas práticos, interfaces modernas e soluções sob medida para o seu negócio.
+      </p>
+
+      <div class="hero-cta">
+        <a href="#projetos" class="glass-btn primary-glass">
+          <span>Ver Projetos</span>
+          <i class="ph ph-arrow-down-right"></i>
+        </a>
+
+        <!-- PREENCHA SEU NÚMERO DO WHATSAPP ABAIXO (Ex: https://wa.me/5531999999999) -->
+        <a href="https://wa.me/5531992435381" target="_blank" rel="noopener noreferrer" class="glass-btn">
+          <i class="ph ph-whatsapp-logo"></i>
+          <span>Solicitar Orçamento</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- SEÇÃO SOBRE MIM & STACKS (Container em Liquid Glass) -->
+    <section id="sobre" class="section-block liquid-glass">
+      <div class="section-header">
+        <span class="section-tag">01 // PERFIL</span>
+        <h2>Sobre mim</h2>
+      </div>
+
+      <div class="about-grid">
+        <!-- Coluna de Texto Pessoal (Editável) -->
+        <div class="about-text">
+          <p>
+            Sou desenvolvedor apaixonado por resolver problemas reais através da tecnologia. Atuo no desenvolvimento de sistemas desktop, aplicações web e bancos de dados, buscando sempre unir lógica bem estruturada com interfaces diretas e agradáveis.
+          </p>
+          
+          <!-- EDITE AQUI COM SEU TEXTO PESSOAL -->
+          <div class="personal-note">
+            <i class="ph ph-user-focus accent"></i>
+            <p>
+              <strong>Fora do código:</strong> Nem tudo na minha vida acontece atrás de uma tela.Gosto de basquete, música, cinema e de conhecer coisas novas. Sou curioso, gosto de desafios e estou sempre buscando descobrir novos interesses e possibilidades.Ainda estou construindo meu caminho, aprendendo com as experiências e tentando descobrir onde quero chegar. Acredito que crescer também é ter coragem de experimentar coisas diferentes.Afinal, existe muito mais sobre mim do que aquilo que você encontra no meu código.
+            </p>
+          </div>
+        </div>
+
+        <!-- Coluna de Linguagens & Porcentagens -->
+        <div class="skills-box">
+          <h3 class="skills-title">Tecnologias & Domínio</h3>
+          
+          <div class="skill-list">
+            <!-- HTML 50% -->
+            <div class="skill-item">
+              <div class="skill-info">
+                <div class="skill-name">
+                  <i class="devicon-html5-plain colored"></i>
+                  <span>HTML</span>
+                </div>
+                <span class="skill-percent">50%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: 50%;"></div>
+              </div>
+            </div>
+
+            <!-- CSS 50% -->
+            <div class="skill-item">
+              <div class="skill-info">
+                <div class="skill-name">
+                  <i class="devicon-css3-plain colored"></i>
+                  <span>CSS</span>
+                </div>
+                <span class="skill-percent">50%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: 50%;"></div>
+              </div>
+            </div>
+
+            <!-- MySQL 50% -->
+            <div class="skill-item">
+              <div class="skill-info">
+                <div class="skill-name">
+                  <i class="devicon-mysql-plain colored"></i>
+                  <span>MySQL</span>
+                </div>
+                <span class="skill-percent">50%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: 50%;"></div>
+              </div>
+            </div>
+
+            <!-- C# 30% -->
+            <div class="skill-item">
+              <div class="skill-info">
+                <div class="skill-name">
+                  <i class="devicon-csharp-plain colored"></i>
+                  <span>C#</span>
+                </div>
+                <span class="skill-percent">30%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: 30%;"></div>
+              </div>
+            </div>
+
+            <!-- JavaScript 10% -->
+            <div class="skill-item">
+              <div class="skill-info">
+                <div class="skill-name">
+                  <i class="devicon-javascript-plain colored"></i>
+                  <span>JavaScript</span>
+                </div>
+                <span class="skill-percent">10%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: 10%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO DE PROJETOS (Sem vidro sobre vidro: cards sólidos de alto contraste) -->
+    <section id="projetos" class="projects-section">
+      <div class="section-header">
+        <span class="section-tag">02 // VITRINE</span>
+        <h2>Projetos em Destaque</h2>
+        <p class="section-desc">Soluções desenvolvidas na prática e disponíveis no meu GitHub.</p>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Projeto 1: Matriz - Chamados Técnicos -->
+        <article class="project-card">
+          <div class="project-top">
+            <div class="project-icon">
+              <i class="ph ph-headset"></i>
+            </div>
+            <div class="project-tags">
+              <span class="tech-tag"><i class="devicon-csharp-plain"></i> C#</span>
+            </div>
+          </div>
+
+          <h3>Matriz - Chamados Técnicos</h3>
+          <p>
+            Sistema completo para gerenciamento e controle de chamados técnicos. Desenvolvido inicialmente para avaliação acadêmica e aprimorado posteriormente com diversas funcionalidades de registro, acompanhamento e organização de atendimentos.
+          </p>
+
+          <div class="project-footer">
+            <a href="https://github.com/Eduardo-Viana13/Matriz-ChamadosTecnicos" target="_blank" rel="noopener noreferrer" class="glass-btn small-btn">
+              <i class="ph ph-github-logo"></i>
+              <span>Ver Código</span>
+              <i class="ph ph-arrow-up-right"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- Projeto 2: Tabela Periódica Interativa -->
+        <article class="project-card">
+          <div class="project-top">
+            <div class="project-icon">
+              <i class="ph ph-atom"></i>
+            </div>
+            <div class="project-tags">
+              <span class="tech-tag"><i class="devicon-html5-plain"></i> HTML</span>
+              <span class="tech-tag"><i class="devicon-css3-plain"></i> CSS</span>
+            </div>
+          </div>
+
+          <h3>Tabela Periódica Interativa</h3>
+          <p>
+            Meu primeiro projeto publicado no GitHub. Uma representação visual e interativa da tabela periódica construída puramente com HTML e CSS, focada em organização de layout, estilização visual e experiência de navegação.
+          </p>
+
+          <div class="project-footer">
+            <a href="https://github.com/Eduardo-Viana13/Tabela-Periodica" target="_blank" rel="noopener noreferrer" class="glass-btn small-btn">
+              <i class="ph ph-github-logo"></i>
+              <span>Ver Código</span>
+              <i class="ph ph-arrow-up-right"></i>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SEÇÃO DE CONTATO (Container em Liquid Glass) -->
+    <section id="contato" class="section-block liquid-glass contact-section">
+      <div class="contact-content">
+        <span class="section-tag">03 // FREELANCE & CONTATO</span>
+        <h2>Vamos tirar seu projeto do papel?</h2>
+        <p>
+          Precisa de um site, landing page ou sistema personalizado? Entre em contato direto pelos canais abaixo para conversarmos sobre a sua ideia.
+        </p>
+
+        <div class="contact-buttons">
+          <!-- PREENCHA SEU WHATSAPP AQUI -->
+          <a href="https://wa.me/5531992435381" target="_blank" rel="noopener noreferrer" class="glass-btn">
+            <i class="ph ph-whatsapp-logo"></i>
+            <span>WhatsApp</span>
+          </a>
+
+          <!-- PREENCHA SEU E-MAIL AQUI (Ex: mailto:seuemail@gmail.com) -->
+          <!-- TROQUE O BOTÃO ANTIGO DE E-MAIL POR ESTE (coloque seu e-mail no data-email) -->
+          <button type="button" id="copy-email-btn" data-email="eduardomoraesviana@gmail.com" class="glass-btn">
+            <i class="ph ph-envelope-simple"></i>
+            <span id="email-btn-text">Copiar E-mail</span>
+          </button>
+
+          <a href="https://github.com/Eduardo-Viana13" target="_blank" rel="noopener noreferrer" class="glass-btn">
+            <i class="ph ph-github-logo"></i>
+            <span>GitHub</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Eduardo Viana. Desenvolvido com foco em performance e design.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
